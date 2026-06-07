@@ -2,56 +2,110 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<title>EC208 — A4 Cheat Sheet Template</title>
+<title>EC208 — A4 Cheat Sheet · Variant A (Swiss Grid)</title>
 <style>
   @page { size: A4; margin: 6mm; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ink: #111;
+    --blue: #0b4ea2;   /* accent */
+    --red:  #c0392b;    /* alert */
+    --hair: #000;
+    --grid: #b9b9b9;
+    --tint-blue: #eaf0f8;
+    --tint-red:  #fbeeec;
+    --tint-key:  #fff4cf;
+  }
+
   body {
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 8.6pt; line-height: 1.22; color: #111;
+    font-size: 9pt; line-height: 1.18; color: var(--ink);
+    -webkit-font-smoothing: antialiased;
   }
+
   .page { width: 198mm; height: 285mm; overflow: hidden; page-break-after: always; }
   .page:last-child { page-break-after: avoid; }
 
+  /* Swiss masthead: rule above + below, tight tracking */
   .pagehead {
-    display: flex; justify-content: space-between; align-items: center;
-    border: 1pt solid #000; padding: 0.5mm 1.5mm; margin-bottom: 0.8mm;
-    font-weight: 700; font-size: 7.8pt; background: #eef2f7;
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-top: 2pt solid var(--ink);
+    border-bottom: 0.6pt solid var(--ink);
+    padding: 0.6mm 0 0.7mm;
+    margin-bottom: 1.1mm;
   }
-  .pagehead .toc { font-weight: 400; font-size: 6.2pt; }
+  .pagehead .mast {
+    font-weight: 800; font-size: 9pt; letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .pagehead .mast .no { color: var(--blue); }
+  .pagehead .toc {
+    font-weight: 600; font-size: 6.3pt; letter-spacing: 0.01em; color: #333; text-align: right;
+  }
 
-  .cols { column-count: 3; column-gap: 2mm; column-rule: 0.5pt solid #999; column-fill: auto; height: 275mm; }
+  /* 3-column Swiss grid, hairline rules, fill top→bottom */
+  .cols {
+    column-count: 3; column-gap: 4mm;
+    column-rule: 0.4pt solid var(--grid);
+    column-fill: auto; height: 276mm;
+  }
 
-  /* mục liền mạch kiểu kẻ tay: phân cách bằng gạch ngang, không khung, không đệm */
+  /* baseline-rhythm blocks: ruled top, no boxes.
+     Cho phép cắt ngang qua cột để lấp kín 100% — chỉ tiêu đề phải dính thân. */
   .box {
-    border-top: 0.8pt solid #333;
-    padding: 0.4mm 0 0.7mm;
-    break-inside: avoid;
-    overflow: hidden; /* clear float của tiêu đề */
+    border-top: 0.5pt solid var(--hair);
+    padding: 0.6mm 0 1.0mm;
+    break-inside: auto;
   }
-  /* tiêu đề nằm CÙNG DÒNG với nội dung: chip nhỏ float trái */
-  .box h3 {
-    float: left; display: inline;
-    font-size: 7.6pt; color: #fff; background: #1a4fa0;
-    padding: 0.1mm 1mm; margin: 0.1mm 1.2mm 0.1mm 0;
-    border-radius: 0.6mm;
-  }
-  .fx {
-    border: 0.8pt solid #c0392b; background: #fdf3f2; color: #c0392b;
-    font-weight: 700; padding: 0 0.7mm; margin: 0.15mm 0;
-    display: inline-block; border-radius: 0.6mm;
-  }
-  .memo { background: #fdf3f2; border-top: 1.2pt solid #c0392b; }
-  .memo h3 { background: #c0392b; }
+  .box:first-child { border-top: 0; }
+  .box h3 { break-after: avoid; break-inside: avoid; }
+  p, li { orphans: 2; widows: 2; }
+  /* khối công thức/ghi nhớ không được cắt đôi */
+  .memo { break-inside: avoid; }
 
-  b.k { color: #1a4fa0; }
-  .vd { color: #2d6a31; }
-  .kq { background: #fff8d6; }
-  ul { list-style: none; }
-  li { margin-bottom: 0.1mm; }
-  li::before { content: "• "; }
-  p { margin-bottom: 0.15mm; }
-  .tag { font-weight: 700; margin-right: 0.5mm; }
+  /* Swiss numeral chip: monospace index, square, ink */
+  .box h3 {
+    font-size: 8pt; font-weight: 800; line-height: 1.16;
+    margin-bottom: 0.6mm; letter-spacing: 0.005em;
+    display: block;
+  }
+  .box h3 .tag {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-weight: 800; font-size: 7.4pt;
+    color: #fff; background: var(--ink);
+    padding: 0.25mm 1.1mm; margin-right: 1.4mm;
+    border-radius: 0; display: inline-block;
+    min-width: 4.6mm; text-align: center;
+    vertical-align: 1.5%;
+  }
+
+  /* formulas = most prominent element on the sheet */
+  .fx {
+    border: 0.6pt solid var(--red); background: var(--tint-red); color: var(--red);
+    font-weight: 800; padding: 0.15mm 1mm; margin: 0.3mm 0.4mm 0.3mm 0;
+    display: inline-block; border-radius: 0; white-space: nowrap;
+    font-size: 8.8pt; letter-spacing: 0.01em;
+  }
+
+  /* highlight blocks (memo): blue rule + tint, accent chip */
+  .memo { background: var(--tint-blue); border-top: 1.6pt solid var(--blue); padding-left: 1.2mm; padding-right: 1.2mm; }
+  .memo h3 .tag { background: var(--blue); }
+  .memo.alert { background: var(--tint-red); border-top: 1.6pt solid var(--red); }
+  .memo.alert h3 .tag { background: var(--red); }
+
+  b.k { color: var(--blue); font-weight: 700; }
+  .vd { color: #555; font-style: italic; }
+  .kq {
+    display: block; border-left: 1.4pt solid var(--blue); padding-left: 1.3mm;
+    margin-top: 0.5mm; color: #1c1c1c; font-weight: 600;
+  }
+  .kq::before { content: "→ "; color: var(--blue); font-weight: 800; }
+
+  ul { list-style: none; margin: 0.2mm 0; }
+  li { margin-bottom: 0.25mm; padding-left: 2.4mm; position: relative; }
+  li::before { content: "—"; position: absolute; left: 0; color: var(--blue); font-weight: 700; }
+  p { margin-bottom: 0.35mm; }
+  .tag-i { font-weight: 800; margin-right: 0.6mm; }
 </style>
 </head>
 <body>
@@ -59,8 +113,8 @@
 <!-- ================= MẶT 1 ================= -->
 <div class="page">
   <div class="pagehead">
-    <span>EC208 — MẶT 1</span>
-    <span class="toc">C1-4 Scope | C5-8 Tiến độ | C9-11 Tiền | C12-15 Chất lượng | C16-18 Rủi ro/Người</span>
+    <span class="mast">EC208 · <span class="no">MẶT 1</span></span>
+    <span class="toc">C1–4 Scope · C5–8 Tiến độ · C9–11 Tiền · C12–15 Chất lượng · C16–18 Rủi ro/Người</span>
   </div>
   <div class="cols">
 
@@ -76,7 +130,7 @@
     </div>
 
     <div class="box">
-      <h3><span class="tag">1</span>Product vs Project scope (sản phẩm CÓ GÌ vs phải LÀM GÌ)</h3>
+      <h3><span class="tag">1</span>Product vs Project scope (CÓ GÌ vs LÀM GÌ)</h3>
       <p><b class="k">Product scope</b> = sản phẩm CÓ GÌ (web có giỏ hàng, thanh toán MoMo). <b class="k">Project scope</b> = VIỆC phải làm để ra nó (thiết kế, code, test, đào tạo).</p>
       <p class="vd">Nhà có mấy phòng vs các việc xây nhà.</p>
       <p class="kq">Chốt cả hai từ đầu.</p>
@@ -105,7 +159,7 @@
     </div>
 
     <div class="box">
-      <h3><span class="tag">5</span>Activity list (DS việc) — FS/SS/FF (quan hệ trước–sau)</h3>
+      <h3><span class="tag">5</span>Activity list — FS/SS/FF (quan hệ trước–sau)</h3>
       <p><b class="k">Activity list</b> = danh sách việc cụ thể từ WBS. Quan hệ A→B (F=xong, S=bắt đầu):</p>
       <ul>
         <li><b>FS</b>: A xong → B bắt đầu <span class="vd">(code xong mới test — phổ biến nhất)</span></li>
@@ -119,13 +173,13 @@
       <h3><span class="tag">6</span>PERT — TE và σ</h3>
       <p>O=lạc quan, M=thường nhất, P=bi quan.</p>
       <p><span class="fx">TE=(O+4M+P)/6</span> = thời gian dự kiến.</p>
-      <p><span class="fx">σ("xích-ma")=(P−O)/6</span> = độ khó đoán, càng lớn rủi ro càng cao.</p>
+      <p><span class="fx">σ=(P−O)/6</span> = độ khó đoán, càng lớn rủi ro càng cao.</p>
       <p class="vd">VD: O=4, M=6, P=14 → TE=42/6=<b>7 ngày</b>; σ=10/6≈<b>1,67</b>.</p>
       <p class="kq">Có cơ sở thay vì đoán bừa.</p>
     </div>
 
     <div class="box">
-      <h3><span class="tag">7</span>Critical path (đường găng) — Float/Slack (ngày được trễ)</h3>
+      <h3><span class="tag">7</span>Critical path — Float/Slack (ngày được trễ)</h3>
       <p><b class="k">Critical path = đường găng</b> = chuỗi việc đầu→cuối DÀI NHẤT, quyết định ngày xong; trễ 1 ngày → dự án trễ 1 ngày.</p>
       <p><b class="k">Float = Slack</b> (2 tên, 1 nghĩa) = số ngày 1 việc được trễ mà không làm trễ dự án; việc găng <b>Float=0</b>.</p>
       <p class="vd">VD: Thiết kế→Code giỏ→Code thanh toán→Test→Go-live là găng; code thanh toán trễ 2 ngày → go-live trễ 2 ngày. "Viết tài liệu" float 3 ngày = trễ không sao.</p>
@@ -133,7 +187,7 @@
     </div>
 
     <div class="box">
-      <h3><span class="tag">8</span>Fast-tracking (làm song song) vs Crashing (thêm người)</h3>
+      <h3><span class="tag">8</span>Fast-tracking (song song) vs Crashing (thêm người)</h3>
       <p><b class="k">Fast-track</b> = làm 2 việc SONG SONG (chưa thiết kế xong đã code) → rủi ro LÀM LẠI, không tốn tiền.</p>
       <p><b class="k">Crash</b> = THÊM người/giờ → nhanh nhưng TỐN TIỀN, thêm người lắm hiệu quả giảm.</p>
       <p class="kq">Fast-track trước, crash sau, chỉ áp lên task GĂNG.</p>
@@ -209,8 +263,8 @@
 <!-- ================= MẶT 2 ================= -->
 <div class="page">
   <div class="pagehead">
-    <span>EC208 — MẶT 2</span>
-    <span class="toc">C19-23 Người/Agile | BMC★ | C24-26 Tool | C27 CR★ | C28-30 Tình huống</span>
+    <span class="mast">EC208 · <span class="no">MẶT 2</span></span>
+    <span class="toc">C19–23 Người/Agile · BMC★ · C24–26 Tool · C27 CR★ · C28–30 Tình huống</span>
   </div>
   <div class="cols">
 
@@ -244,7 +298,7 @@
     </div>
 
     <div class="box">
-      <h3><span class="tag">22</span>Product vs Sprint backlog (kho việc TỔNG vs việc 1 VÒNG)</h3>
+      <h3><span class="tag">22</span>Product vs Sprint backlog (kho TỔNG vs việc 1 VÒNG)</h3>
       <p><b class="k">Product backlog</b> = TẤT CẢ mong muốn, PO quản, đổi liên tục.</p>
       <p><b class="k">Sprint backlog</b> = phần chọn cho 1 sprint, Dev quản, giữ mục tiêu sprint.</p>
       <p class="vd">Thực đơn vs món gọi bữa nay.</p>
@@ -254,28 +308,6 @@
       <h3><span class="tag">23</span>Kanban — WIP limit (giới hạn việc đang làm)</h3>
       <p>Kanban = bảng Cần làm–Đang làm–Xong. <b class="k">WIP limit</b> = giới hạn cột "Đang làm" (vd ≤3) → xong cũ mới nhận mới, lộ chỗ nghẽn, chảy đều.</p>
       <p class="kq">Hợp vận hành/bug/content sau go-live.</p>
-    </div>
-
-    <div class="box memo">
-      <h3>★ BMC — 9 mảnh ghép (Osterwalder)</h3>
-      <p>Bảng 1 trang mô tả cách kiếm tiền:</p>
-      <p>①<b>Customer Segments</b> — bán cho AI <span class="vd">(giới trẻ mua phụ kiện)</span></p>
-      <p>②<b>Value Propositions</b> — giá trị GÌ <span class="vd">(rẻ, giao 2h)</span></p>
-      <p>③<b>Channels</b> — kênh NÀO <span class="vd">(web, MXH, shipper)</span></p>
-      <p>④<b>Customer Relationships</b> — chăm sóc SAO <span class="vd">(chat, đổi trả 7 ngày)</span></p>
-      <p>⑤<b>Revenue Streams</b> — tiền VÀO từ đâu <span class="vd">(bán hàng, phí ship, ads)</span></p>
-      <p>⑥<b>Key Resources</b> — CẦN gì <span class="vd">(web, kho, đội ngũ)</span></p>
-      <p>⑦<b>Key Activities</b> — LÀM gì <span class="vd">(vận hành, marketing, giao hàng)</span></p>
-      <p>⑧<b>Key Partnerships</b> — đối tác AI <span class="vd">(cổng thanh toán, vận chuyển)</span></p>
-      <p>⑨<b>Cost Structure</b> — tiền RA đâu <span class="vd">(máy chủ, ads, nhân sự)</span></p>
-      <p class="kq">4 khối: PHẢI=khách+giá trị(①-⑤) | TRÁI=vận hành(⑥-⑧) | DƯỚI=tiền ra⑨ tiền vào⑤.</p>
-    </div>
-
-    <div class="box memo">
-      <h3><span class="tag">27</span>★ Change Request — 5 bước (C28-30 dùng lại)</h3>
-      <p>①<b>GHI</b> nhận → ②<b>PHÂN TÍCH</b> ảnh hưởng 5 mặt (phạm vi/thời gian/tiền/rủi ro/chất lượng) → ③<b>QUYẾT</b>: duyệt/hoãn/từ chối → ④<b>CẬP NHẬT</b> baseline → ⑤<b>BÁO</b> mọi người.</p>
-      <p><b class="k">Triple constraint:</b> Phạm vi–Thời gian–Chi phí = 3 cạnh tam giác, Chất lượng ở giữa; kéo 1 cạnh → cạnh khác đổi.</p>
-      <p class="vd">VD: thêm tính năng → thêm thời gian hoặc tiền, không thì chất lượng giảm.</p>
     </div>
 
     <div class="box">
@@ -295,9 +327,31 @@
       <p><b>4 bằng chứng công cụ:</b> ảnh board + Gantt/timeline + sổ lỗi + báo cáo tuần 1 trang.</p>
     </div>
 
+    <div class="box memo">
+      <h3>★ BMC — 9 mảnh ghép (Osterwalder)</h3>
+      <p>Bảng 1 trang mô tả cách kiếm tiền:</p>
+      <p>①<b>Customer Segments</b> — bán cho AI <span class="vd">(giới trẻ mua phụ kiện)</span></p>
+      <p>②<b>Value Propositions</b> — giá trị GÌ <span class="vd">(rẻ, giao 2h)</span></p>
+      <p>③<b>Channels</b> — kênh NÀO <span class="vd">(web, MXH, shipper)</span></p>
+      <p>④<b>Customer Relationships</b> — chăm sóc SAO <span class="vd">(chat, đổi trả 7 ngày)</span></p>
+      <p>⑤<b>Revenue Streams</b> — tiền VÀO từ đâu <span class="vd">(bán hàng, phí ship, ads)</span></p>
+      <p>⑥<b>Key Resources</b> — CẦN gì <span class="vd">(web, kho, đội ngũ)</span></p>
+      <p>⑦<b>Key Activities</b> — LÀM gì <span class="vd">(vận hành, marketing, giao hàng)</span></p>
+      <p>⑧<b>Key Partnerships</b> — đối tác AI <span class="vd">(cổng thanh toán, vận chuyển)</span></p>
+      <p>⑨<b>Cost Structure</b> — tiền RA đâu <span class="vd">(máy chủ, ads, nhân sự)</span></p>
+      <p class="kq">4 khối: PHẢI=khách+giá trị(①-⑤) | TRÁI=vận hành(⑥-⑧) | DƯỚI=tiền ra⑨ tiền vào⑤.</p>
+    </div>
+
     <div class="box">
       <h3><span class="tag">26</span>Báo cáo tuần (1 trang)</h3>
       <p>①tiến độ vs kế hoạch (%, mốc) ②tuần này/tuần tới làm gì ③SPI/CPI ④rủi ro &amp; vấn đề mới ⑤việc KẸT (blocker) ⑥việc cần sếp QUYẾT.</p>
+    </div>
+
+    <div class="box memo alert">
+      <h3><span class="tag">27</span>★ Change Request — 5 bước (C28-30 dùng lại)</h3>
+      <p>①<b>GHI</b> nhận → ②<b>PHÂN TÍCH</b> ảnh hưởng 5 mặt (phạm vi/thời gian/tiền/rủi ro/chất lượng) → ③<b>QUYẾT</b>: duyệt/hoãn/từ chối → ④<b>CẬP NHẬT</b> baseline → ⑤<b>BÁO</b> mọi người.</p>
+      <p><b class="k">Triple constraint:</b> Phạm vi–Thời gian–Chi phí = 3 cạnh tam giác, Chất lượng ở giữa; kéo 1 cạnh → cạnh khác đổi.</p>
+      <p class="vd">VD: thêm tính năng → thêm thời gian hoặc tiền, không thì chất lượng giảm.</p>
     </div>
 
     <div class="box">

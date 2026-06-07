@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>EC208 — A4 Cheat Sheet (BENTO ZONE)</title>
+<style>
+  @page { size: A4; margin: 5mm; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8.5pt; line-height: 1.22; color: #111;
+  }
+  .page { width: 200mm; height: 287mm; overflow: hidden; page-break-after: always; }
+  .page:last-child { page-break-after: avoid; }
+
+  /* ===== Đầu trang ===== */
+  .pagehead {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 0 0 0.6mm; margin-bottom: 1mm;
+    border-bottom: 1.4pt solid #111;
+  }
+  .pagehead .ttl { font-weight: 800; font-size: 9.5pt; letter-spacing: .2pt; }
+  .pagehead .toc { font-weight: 600; font-size: 6.3pt; color: #333; }
+  .pagehead .toc b { padding: 0 .6mm; border-radius: .5mm; }
+
+  /* ===== Khung 3 cột chảy tràn ===== */
+  .cols { column-count: 3; column-gap: 1.6mm; column-fill: auto; height: 280mm; }
+
+  /* ===== VÙNG MÀU theo cụm chủ đề (bento zone) ===== */
+  /* vùng được phép tràn qua ranh cột để cột kín đều;
+     màu nền chảy liên tục, từng mục con thì không bị cắt */
+  .zone {
+    border-radius: 1.4mm;
+    padding: 1mm 1.4mm 1.2mm;
+    margin-bottom: 1.4mm;
+    position: relative;
+  }
+  /* nhãn chủ đề ở góc trên-phải của vùng (chỉ đầu vùng) */
+  .zone > .ztag {
+    font-size: 5.6pt; font-weight: 800; letter-spacing: .4pt;
+    color: #fff; padding: .15mm 1.4mm; border-radius: .9mm;
+    text-transform: uppercase;
+    float: right; margin: -.3mm -.4mm .2mm 1mm;
+  }
+
+  /* màu vùng — tint nhạt + nhãn đậm cùng tông */
+  .z-scope   { background: #e9f0fb; }
+  .z-scope   > .ztag { background: #1a4fa0; }
+  .z-time    { background: #efe9fb; }
+  .z-time    > .ztag { background: #5b3aa6; }
+  .z-money   { background: #fdeceb; }
+  .z-money   > .ztag { background: #c0392b; }
+  .z-qual    { background: #e7f4ec; }
+  .z-qual    > .ztag { background: #1f7a44; }
+  .z-risk    { background: #fdf0e3; }
+  .z-risk    > .ztag { background: #c0651a; }
+  .z-agile   { background: #e6f3f6; }
+  .z-agile   > .ztag { background: #0e6b80; }
+  .z-ref     { background: #f0f0f0; }
+  .z-ref     > .ztag { background: #444; }
+
+  /* ===== mục trong vùng: dày đặc, KHÔNG viền ===== */
+  .it { padding: .55mm 0 .15mm; }
+  .it + .it { border-top: .5pt dotted rgba(0,0,0,.28); }
+  .it h4 {
+    font-size: 8pt; font-weight: 800; display: inline; margin-right: 1mm;
+  }
+  .it h4 .n {
+    display: inline-block; min-width: 3.6mm; text-align: center;
+    background: #111; color: #fff; font-weight: 800;
+    border-radius: .8mm; padding: 0 .6mm; margin-right: 1mm;
+    font-size: 7.4pt;
+  }
+  .it p { margin-bottom: .15mm; }
+  .it ul { list-style: none; margin: 0 0 .15mm; }
+  .it li { margin-bottom: .05mm; padding-left: 2.4mm; text-indent: -2.4mm; }
+  .it li::before { content: "▸ "; color: rgba(0,0,0,.5); }
+
+  /* ===== điểm nhấn ===== */
+  .fx {
+    background: #c0392b; color: #fff; font-weight: 800;
+    padding: 0 .9mm; margin: .1mm .2mm; border-radius: .8mm;
+    display: inline-block; font-size: 8.3pt; letter-spacing: .2pt;
+    white-space: nowrap;
+  }
+  b.k { color: #1a4fa0; }
+  .vd { color: #1f7a44; }
+  .vd::before { content: "ⓥ "; font-weight: 700; }
+  .kq {
+    display: block; background: #fff8d6; border-left: 1.6pt solid #d4a900;
+    padding: .15mm 1mm; margin-top: .35mm; font-weight: 600;
+  }
+  .tag { font-weight: 800; }
+
+  /* ===== khối GHI NHỚ — nổi nhất, full-width 3 cột ===== */
+  .memo {
+    column-span: all;
+    background: #111; color: #fff;
+    border-radius: 1.6mm; padding: 1mm 1.6mm 1.2mm;
+    margin-bottom: 1.6mm;
+  }
+  .memo .mh {
+    font-size: 8.6pt; font-weight: 800; letter-spacing: .3pt;
+    margin-bottom: .5mm; color: #ffd23f;
+  }
+  .memo p { margin-bottom: .25mm; line-height: 1.18; }
+  .memo b { color: #ffd23f; }
+  .memo .fx { font-size: 8.6pt; background: #ffd23f; color: #111; }
+  .memo .row { display: flex; flex-wrap: wrap; gap: .4mm 1.2mm; }
+
+  /* ===== nhãn TOC màu trong header ===== */
+  .lg-scope { background:#1a4fa0;color:#fff; }
+  .lg-time  { background:#5b3aa6;color:#fff; }
+  .lg-money { background:#c0392b;color:#fff; }
+  .lg-qual  { background:#1f7a44;color:#fff; }
+  .lg-risk  { background:#c0651a;color:#fff; }
+  .lg-agile { background:#0e6b80;color:#fff; }
+</style>
+</head>
+<body>
+
+<!-- ================= MẶT 1 ================= -->
+<div class="page">
+  <div class="pagehead">
+    <span class="ttl">EC208 · MẶT 1</span>
+    <span class="toc">
+      <b class="lg-scope">C1-4 SCOPE</b>
+      <b class="lg-time">C5-8 TIẾN ĐỘ</b>
+      <b class="lg-money">C9-11 TIỀN</b>
+      <b class="lg-qual">C12-15 CHẤT LƯỢNG</b>
+      <b class="lg-risk">C16-18 RỦI RO·NGƯỜI</b>
+    </span>
+  </div>
+
+  <div class="cols">
+
+    <!-- ★ GHI NHỚ: full-width, đen-vàng, nổi nhất -->
+    <div class="memo">
+      <div class="mh">★ GHI NHỚ NHANH + KHUNG TRẢ LỜI 5 BƯỚC</div>
+      <p class="row">
+        <span class="fx">TE=(O+4M+P)/6</span>
+        <span class="fx">σ=(P−O)/6</span>
+        <span class="fx">CPI=EV/AC</span>
+        <span class="fx">SPI=EV/PV</span>
+        <span class="fx">EAC=BAC/CPI</span>
+        <span class="fx">CV=EV−AC</span>
+        <span class="fx">SV=EV−PV</span>
+        <span>(&lt;1 / âm = XẤU)</span>
+      </p>
+      <p><b>BAC</b> = tổng ngân sách cả dự án · <b>EAC</b> = dự báo tổng chi cuối dự án · <b>CR 5 bước:</b> Ghi→Phân tích→Quyết→Cập nhật→Báo</p>
+      <p><b>5 bước mọi câu:</b> ①là gì ②dùng làm gì ③công thức ④ví dụ shop ⑤kết luận &nbsp;·&nbsp; <b>Ví dụ xuyên suốt:</b> web bán hàng 12 tuần = Giỏ hàng + Thanh toán + Quản lý đơn</p>
+    </div>
+
+    <!-- ===== VÙNG SCOPE ===== -->
+    <div class="zone z-scope">
+      <span class="ztag">Scope · Phạm vi</span>
+      <div class="it">
+        <h4><span class="n">1</span>Product vs Project scope</h4>
+        <p><b class="k">Product scope</b> = sản phẩm CÓ GÌ (web có giỏ hàng, thanh toán MoMo). <b class="k">Project scope</b> = VIỆC phải làm để ra nó (thiết kế, code, test, đào tạo).</p>
+        <p class="vd">Nhà có mấy phòng vs các việc xây nhà.</p>
+        <span class="kq">Chốt cả hai từ đầu.</span>
+      </div>
+      <div class="it">
+        <h4><span class="n">2</span>In / Out-scope (MVP)</h4>
+        <p><b class="k">In:</b> trang sản phẩm, giỏ hàng, thanh toán, quản lý đơn, đăng nhập.</p>
+        <p><b class="k">Out:</b> app điện thoại, tích điểm, đa ngôn ngữ, AI gợi ý.</p>
+        <span class="kq">Viết rõ 2 danh sách → khách hết cãi "tưởng có".</span>
+      </div>
+      <div class="it">
+        <h4><span class="n">3</span>WBS — chống scope creep</h4>
+        <p><b class="k">WBS</b> = chia nhỏ toàn bộ việc thành cây việc lớn→nhỏ. <b>Quy tắc 100%:</b> cộng việc con = đúng 100% việc cha.</p>
+        <p><b class="k">Scope creep</b> = phạm vi phình vì khách xin thêm không kiểm soát.</p>
+        <span class="kq">Ngoài WBS = không làm; muốn thêm → CR (C27).</span>
+      </div>
+      <div class="it">
+        <h4><span class="n">4</span>WBS mẫu (cấp 1–2)</h4>
+        <p>1. <b>Checkout</b>: 1.1 giao diện giỏ, 1.2 phí ship, 1.3 mã giảm</p>
+        <p>2. <b>Payment</b>: 2.1 nối cổng thanh toán (bản thử), 2.2 lỗi/hoàn tiền</p>
+        <p>3. <b>Đơn hàng</b>: 3.1 màn hình đơn, 3.2 trạng thái, 3.3 email</p>
+        <p>4. <b>QLDA</b>: 4.1 kế hoạch, 4.2 test, 4.3 go-live</p>
+      </div>
+    </div>
+
+    <!-- ===== VÙNG TIẾN ĐỘ ===== -->
+    <div class="zone z-time">
+      <span class="ztag">Tiến độ · Lịch</span>
+      <div class="it">
+        <h4><span class="n">5</span>Activity list — FS/SS/FF</h4>
+        <p><b class="k">Activity list</b> = danh sách việc cụ thể từ WBS. Quan hệ A→B (F=xong, S=bắt đầu):</p>
+        <ul>
+          <li><b>FS</b>: A xong → B bắt đầu <span class="vd">code xong mới test — phổ biến nhất</span></li>
+          <li><b>SS</b>: A bắt đầu → B bắt đầu cùng <span class="vd">vừa code vừa viết tài liệu</span></li>
+          <li><b>FF</b>: A xong → B mới được tính xong <span class="vd">viết mô tả xong → duyệt mới xong</span></li>
+        </ul>
+        <span class="kq">Đúng quan hệ mới vẽ được đường găng; TMĐT đa số FS.</span>
+      </div>
+      <div class="it">
+        <h4><span class="n">6</span>PERT — TE và σ</h4>
+        <p>O=lạc quan, M=thường nhất, P=bi quan.</p>
+        <p><span class="fx">TE=(O+4M+P)/6</span> = thời gian dự kiến.</p>
+        <p><span class="fx">σ=(P−O)/6</span> = độ khó đoán, càng lớn rủi ro càng cao.</p>
+        <p class="vd">O=4, M=6, P=14 → TE=42/6=<b>7 ngày</b>; σ=10/6≈<b>1,67</b>.</p>
+        <span class="kq">Có cơ sở thay vì đoán bừa.</span>
+      </div>
+      <div class="it">
+        <h4><span class="n">7</span>Critical path — Float/Slack</h4>
+        <p><b class="k">Critical path = đường găng</b> = chuỗi việc đầu→cuối DÀI NHẤT, quyết định ngày xong; trễ 1 ngày → dự án trễ 1 ngày.</p>
+        <p><b class="k">Float = Slack</b> (2 tên, 1 nghĩa) = số ngày 1 việc được trễ mà không làm trễ dự án; việc găng <b>Float=0</b>.</p>
+        <p class="vd">Thiết kế→Code giỏ→Code thanh toán→Test→Go-live là găng; code thanh toán trễ 2 ngày → go-live trễ 2 ngày. "Viết tài liệu" float 3 ngày = trễ không sao.</p>
+        <span class="kq">PM canh task găng sát nhất.</span>
+      </div>
+      <div class="it">
+        <h4><span class="n">8</span>Fast-tracking vs Crashing</h4>
+        <p><b class="k">Fast-track</b> = làm 2 việc SONG SONG (chưa thiết kế xong đã code) → rủi ro LÀM LẠI, không tốn tiền.</p>
+        <p><b class="k">Crash</b> = THÊM người/giờ → nhanh nhưng TỐN TIỀN, thêm người lắm hiệu quả giảm.</p>
+        <span class="kq">Fast-track trước, crash sau, chỉ áp lên task GĂNG.</span>
+      </div>
+    </div>
+
+    <!-- ===== VÙNG TIỀN ===== -->
+    <div class="zone z-money">
+      <span class="ztag">Tiền · EVM</span>
+      <div class="it">
+        <h4><span class="n">9-11</span>EVM — chuyện SƠN PHÒNG (HẸN–LÀM–TRẢ)</h4>
+        <p><b>Chuyện:</b> thuê thợ sơn 10 phòng, công 1tr/phòng (<b>BAC=10tr</b>), hẹn 1 phòng/ngày. Hết ngày 5 kiểm tra:</p>
+        <ul>
+          <li><b class="k">PV = HẸN</b>: lẽ ra xong 5 phòng = <b>5tr</b></li>
+          <li><b class="k">EV = LÀM</b>: thật sự xong 4 phòng = <b>4tr</b> (đếm phòng XONG × giá ĐÃ HẸN — thợ tốn bao nhiêu kệ thợ)</li>
+          <li><b class="k">AC = TRẢ</b>: đã đưa thợ <b>6tr</b></li>
+        </ul>
+        <p><b>C9.</b> EVM = so 3 số HẸN–LÀM–TRẢ để biết dự án khỏe hay ốm.</p>
+        <p><b>C10.</b> <span class="fx">CPI=EV/AC</span>=4/6≈<b>0,67</b>: trả 1đ chỉ được 0,67đ việc → LỖ (C=Cost=tiền). <span class="fx">SPI=EV/PV</span>=4/5=<b>0,8</b>: chạy 80% tốc độ đã hẹn → CHẬM (S=Schedule=lịch). =1 đúng chuẩn, &lt;1 xấu, &gt;1 tốt.</p>
+        <p><b>2 hành động PM:</b> ①tìm nguyên nhân + tăng tốc (fast-track)/cắt việc phụ ②tính lại EAC + báo sếp.</p>
+        <p><b>C11.</b> <span class="fx">EAC=BAC/CPI</span>=10/0,67=<b>15tr</b>: cứ lỗ đà này, cuối cùng tốn 15tr thay vì 10tr. Dùng khi tin đà tiêu TIẾP DIỄN.</p>
+        <span class="kq">Áp vào web: thay "phòng" = "tính năng" (giỏ hàng 20tr, thanh toán 30tr...), tính y hệt.</span>
+      </div>
+    </div>
+
+    <!-- ===== VÙNG CHẤT LƯỢNG ===== -->
+    <div class="zone z-qual">
+      <span class="ztag">Chất lượng</span>
+      <div class="it">
+        <h4><span class="n">12</span>Quality plan tối thiểu</h4>
+        <p>①<b>tiêu chuẩn:</b> bảo mật (HTTPS = ổ khóa trình duyệt, mã hóa dữ liệu), tải &lt;3s, chạy tốt mobile ②<b>test case</b> = tình huống bấm thử (đặt hàng/thanh toán/hoàn tiền) ③<b>cổng chất lượng:</b> test nội bộ vòng 1-2 → khách thử (UAT, C14) ④<b>DoD</b> = tiêu chí "xong" (C15) ⑤ai test, khi nào.</p>
+        <span class="kq">Chốt trước "thế nào là đạt" → nghiệm thu hết cãi.</span>
+      </div>
+      <div class="it">
+        <h4><span class="n">13</span>QA vs QC</h4>
+        <p><b class="k">QA</b> = lo QUY TRÌNH, PHÒNG lỗi <span class="vd">quy định code thanh toán phải người thứ 2 soát</span>.</p>
+        <p><b class="k">QC</b> = kiểm SẢN PHẨM, BẮT lỗi <span class="vd">bấm thử đặt hàng 20 lần</span>.</p>
+        <span class="kq">QA phòng bệnh (trước/trong), QC chữa bệnh (sau); thanh toán làm gắt nhất vì đụng tiền.</span>
+      </div>
+      <div class="it">
+        <h4><span class="n">14</span>UAT — Sign-off</h4>
+        <p><b class="k">UAT</b> = khách TỰ TAY dùng thử theo tình huống thật trước go-live.</p>
+        <p><b class="k">Sign-off</b> = khách KÝ văn bản chấp nhận → mới được go-live, là bằng chứng khi tranh cãi.</p>
+      </div>
+      <div class="it">
+        <h4><span class="n">15</span>DoD Payment (sandbox = tiền giả)</h4>
+        <p>①thành công/thất bại/hoàn tiền chạy đúng ②có log giao dịch ③xử lý lỗi mạng/quá giờ ④qua kiểm bảo mật ⑤UAT đạt + sign-off ⑥có tài liệu.</p>
+        <span class="kq">DoD viết trước, nhóm + khách đồng ý → hết cãi "xong chưa".</span>
+      </div>
+    </div>
+
+    <!-- ===== VÙNG RỦI RO / NGƯỜI ===== -->
+    <div class="zone z-risk">
+      <span class="ztag">Rủi ro · Người</span>
+      <div class="it">
+        <h4><span class="n">16</span>Risk register — Trigger</h4>
+        <p><b>Cột:</b> Rủi ro | P (xác suất) | I (thiệt hại) | Điểm=P×I | Trigger | Owner | Ứng phó | Dự phòng.</p>
+        <p><b>4 ứng phó:</b> Né / Giảm / Chuyển (bảo hiểm, thuê ngoài) / Chấp nhận + dự phòng.</p>
+        <p><b class="k">Trigger</b> = dấu hiệu ĐO ĐƯỢC báo rủi ro sắp xảy → hành động SỚM.</p>
+        <p class="vd">"sập web khi sale | P=3 | I=5 | 15 | máy chủ &gt;80% | kỹ thuật | giảm: thuê thêm máy chủ | bật chia tải".</p>
+        <span class="kq">Có trigger = chặn trước, không chữa cháy.</span>
+      </div>
+      <div class="it">
+        <h4><span class="n">17</span>3 rủi ro TMĐT + trigger + ứng phó</h4>
+        <p>①<b>Gian lận thanh toán</b> — đòi hoàn tiền (chargeback) &gt;1% đơn — thêm lớp xác thực.</p>
+        <p>②<b>Đông khách sập web</b> — tải &gt;3s / máy chủ &gt;80% — thuê thêm máy chủ tự động.</p>
+        <p>③<b>Ads bị khóa</b> — tài khoản cảnh báo, hiển thị rớt mạnh — kênh quảng cáo dự phòng.</p>
+        <span class="kq">Mỗi rủi ro = trigger đo được + owner + cách xử chuẩn bị trước.</span>
+      </div>
+      <div class="it">
+        <h4><span class="n">18</span>Herzberg — 2 nhóm yếu tố</h4>
+        <p><b class="k">DUY TRÌ</b> (lương, chỗ ngồi, chính sách) → đủ thì KHÔNG BẤT MÃN nhưng không hăng hơn.</p>
+        <p><b class="k">ĐỘNG VIÊN</b> (khen, việc quan trọng, thăng tiến) → mới tạo HÀI LÒNG.</p>
+        <span class="kq">Lương đủ chỉ hết bất mãn; muốn cháy hết mình cần công nhận + phát triển.</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ================= MẶT 2 ================= -->
+<div class="page">
+  <div class="pagehead">
+    <span class="ttl">EC208 · MẶT 2</span>
+    <span class="toc">
+      <b class="lg-agile">C19-23 NGƯỜI·AGILE</b>
+      <b class="lg-money">BMC ★</b>
+      <b class="lg-qual">C24-26 TOOL</b>
+      <b class="lg-risk">C27 CR ★</b>
+      <b class="lg-time">C28-30 TÌNH HUỐNG</b>
+    </span>
+  </div>
+
+  <div class="cols">
+
+    <!-- ★ CHANGE REQUEST: full-width, nổi nhất mặt 2 -->
+    <div class="memo">
+      <div class="mh">★ C27 · CHANGE REQUEST — 5 BƯỚC (C28-30 dùng lại)</div>
+      <p>①<b>GHI</b> nhận → ②<b>PHÂN TÍCH</b> ảnh hưởng 5 mặt (phạm vi/thời gian/tiền/rủi ro/chất lượng) → ③<b>QUYẾT</b>: duyệt/hoãn/từ chối → ④<b>CẬP NHẬT</b> baseline → ⑤<b>BÁO</b> mọi người.</p>
+      <p><b>Triple constraint:</b> Phạm vi–Thời gian–Chi phí = 3 cạnh tam giác, Chất lượng ở giữa; kéo 1 cạnh → cạnh khác đổi. <span class="vd" style="color:#9fe0b4">thêm tính năng → thêm thời gian hoặc tiền, không thì chất lượng giảm</span></p>
+    </div>
+
+    <!-- ===== VÙNG NGƯỜI / AGILE ===== -->
+    <div class="zone z-agile">
+      <span class="ztag">Người · Agile</span>
+      <div class="it">
+        <h4><span class="n">19</span>Tuckman — 4 giai đoạn nhóm</h4>
+        <p><b>Forming</b> (dè dặt, chờ chỉ việc) → <b>Storming</b> (cãi nhau, tranh vai — nguy hiểm nhất) → <b>Norming</b> (thống nhất luật chung) → <b>Performing</b> (tự giác, hiệu suất cao).</p>
+        <p class="vd">12 tuần: tuần 1-2 forming, 3-4 storming → PM phân vai RACI (C20) sớm.</p>
+        <span class="kq">Xung đột đầu kỳ bình thường, PM giúp qua nhanh.</span>
+      </div>
+      <div class="it">
+        <h4><span class="n">20</span>RACI + bảng mẫu</h4>
+        <p><b>R</b>=LÀM | <b>A</b>=CHỊU TRÁCH NHIỆM cuối (CHỈ 1 A/việc) | <b>C</b>=hỏi ý | <b>I</b>=báo tin. ("A,R" = 1 người vừa chịu trách nhiệm vừa tự làm.)</p>
+        <p><b>Thứ tự cột: PM / Dev / Designer / Tester / Sponsor</b></p>
+        <ul>
+          <li>Kế hoạch: A,R / I / I / I / C</li>
+          <li>Thiết kế UI: A / C / R / I / I</li>
+          <li>Code giỏ+thanh toán: A / R / C / I / I</li>
+          <li>Test+UAT: A / C / I / R / I</li>
+          <li>Go-live: A / R / I / I / C</li>
+        </ul>
+        <span class="kq">Rõ ai làm–ai chịu–hỏi ai–báo ai → hết đùn đẩy.</span>
+      </div>
+      <div class="it">
+        <h4><span class="n">21</span>Scrum: roles / events / artifacts</h4>
+        <p>Scrum = làm theo vòng ngắn (<b>sprint</b> 1-4 tuần), mỗi vòng ra 1 phần dùng được.</p>
+        <p><b>Roles:</b> PO (chủ sản phẩm, quyết ưu tiên) / Scrum Master (gỡ vướng, giữ luật) / Dev.</p>
+        <p><b>Events:</b> Planning → Daily 15' → Review (demo khách) → Retro (rút kinh nghiệm). <span class="vd">Scrum Guide 2020: +Sprint = event thứ 5, khung bao</span></p>
+        <p><b>Artifacts:</b> Product backlog / Sprint backlog / Increment (= phần sản phẩm CHẠY ĐƯỢC sau mỗi sprint).</p>
+      </div>
+      <div class="it">
+        <h4><span class="n">22</span>Product vs Sprint backlog</h4>
+        <p><b class="k">Product backlog</b> = TẤT CẢ mong muốn, PO quản, đổi liên tục.</p>
+        <p><b class="k">Sprint backlog</b> = phần chọn cho 1 sprint, Dev quản, giữ mục tiêu sprint.</p>
+        <p class="vd">Thực đơn vs món gọi bữa nay.</p>
+      </div>
+      <div class="it">
+        <h4><span class="n">23</span>Kanban — WIP limit</h4>
+        <p>Kanban = bảng Cần làm–Đang làm–Xong. <b class="k">WIP limit</b> = giới hạn cột "Đang làm" (vd ≤3) → xong cũ mới nhận mới, lộ chỗ nghẽn, chảy đều.</p>
+        <span class="kq">Hợp vận hành/bug/content sau go-live.</span>
+      </div>
+    </div>
+
+    <!-- ===== VÙNG BMC (tiền - mô hình KD) ===== -->
+    <div class="zone z-money">
+      <span class="ztag">BMC ★</span>
+      <div class="it">
+        <h4>★ BMC — 9 mảnh ghép (Osterwalder)</h4>
+        <p>Bảng 1 trang mô tả cách kiếm tiền:</p>
+        <p>①<b>Customer Segments</b> — bán cho AI <span class="vd">giới trẻ mua phụ kiện</span></p>
+        <p>②<b>Value Propositions</b> — giá trị GÌ <span class="vd">rẻ, giao 2h</span></p>
+        <p>③<b>Channels</b> — kênh NÀO <span class="vd">web, MXH, shipper</span></p>
+        <p>④<b>Customer Relationships</b> — chăm sóc SAO <span class="vd">chat, đổi trả 7 ngày</span></p>
+        <p>⑤<b>Revenue Streams</b> — tiền VÀO từ đâu <span class="vd">bán hàng, phí ship, ads</span></p>
+        <p>⑥<b>Key Resources</b> — CẦN gì <span class="vd">web, kho, đội ngũ</span></p>
+        <p>⑦<b>Key Activities</b> — LÀM gì <span class="vd">vận hành, marketing, giao hàng</span></p>
+        <p>⑧<b>Key Partnerships</b> — đối tác AI <span class="vd">cổng thanh toán, vận chuyển</span></p>
+        <p>⑨<b>Cost Structure</b> — tiền RA đâu <span class="vd">máy chủ, ads, nhân sự</span></p>
+        <span class="kq">4 khối: PHẢI=khách+giá trị(①-⑤) | TRÁI=vận hành(⑥-⑧) | DƯỚI=tiền ra⑨ tiền vào⑤.</span>
+      </div>
+    </div>
+
+    <!-- ===== VÙNG TOOL (chất lượng/quản trị) ===== -->
+    <div class="zone z-qual">
+      <span class="ztag">Tool · Báo cáo</span>
+      <div class="it">
+        <h4><span class="n">24</span>Scrum hay Kanban cho 12 tuần?</h4>
+        <p><b>CHỌN SCRUM — 3 lý do:</b> ①yêu cầu hay đổi → sprint 2 tuần nhận góp ý kịp ②mỗi sprint giao phần chạy được → khách yên tâm ③12 tuần = 6 sprint đều nhịp, đo được tốc độ.</p>
+        <p class="vd">Kanban hợp vận hành SAU go-live.</p>
+      </div>
+      <div class="it">
+        <h4><span class="n">25</span>Chọn tool QLDA</h4>
+        <p><b>Tiêu chí:</b> quy mô nhóm / Agile hay truyền thống / tiền / báo cáo / dễ học.</p>
+        <ul>
+          <li><b>Trello</b>: nhóm nhỏ, Kanban, miễn phí, dễ nhất</li>
+          <li><b>Jira</b>: nhóm dev Scrum, báo cáo + nối công cụ code</li>
+          <li><b>MS Project</b>: truyền thống, Gantt + đường găng + báo cáo sếp lớn</li>
+        </ul>
+        <p><b>4 bằng chứng công cụ:</b> ảnh board + Gantt/timeline + sổ lỗi + báo cáo tuần 1 trang.</p>
+      </div>
+      <div class="it">
+        <h4><span class="n">26</span>Báo cáo tuần (1 trang)</h4>
+        <p>①tiến độ vs kế hoạch (%, mốc) ②tuần này/tuần tới làm gì ③SPI/CPI ④rủi ro &amp; vấn đề mới ⑤việc KẸT (blocker) ⑥việc cần sếp QUYẾT.</p>
+      </div>
+    </div>
+
+    <!-- ===== VÙNG TÌNH HUỐNG (C28-30) ===== -->
+    <div class="zone z-time">
+      <span class="ztag">Tình huống</span>
+      <div class="it">
+        <h4><span class="n">28</span>Rút 12 → 10 tuần</h4>
+        <p>①coi là CR → chạy 5 bước (C27) ②nén ĐƯỜNG GĂNG: fast-track trước (miễn phí), crash sau (nếu còn tiền) ③đề xuất dời tính năng phụ sang đợt 2 ④đưa sếp 3 lựa chọn: thêm tiền / bớt tính năng / chịu rủi ro — HỌ chọn ⑤cập nhật baseline + báo.</p>
+      </div>
+      <div class="it">
+        <h4><span class="n">29</span>Budget −30% vẫn go-live</h4>
+        <p><b>GIỮ</b> thứ ra tiền: trang sản phẩm, giỏ, thanh toán, đơn cơ bản; <b>KHÔNG</b> cắt test + bảo mật thanh toán.</p>
+        <p><b>CẮT/DỜI</b> đợt 2: tích điểm, đa ngôn ngữ, app, AI, marketing nâng cao.</p>
+        <span class="kq">Bảo vệ MVP + chất lượng phần đụng tiền; làm CR (C27), cập nhật baseline, báo các bên.</span>
+      </div>
+      <div class="it">
+        <h4><span class="n">30</span>UAT rớt 2 ca critical</h4>
+        <p>→ <b>HOÃN</b> (mặc định). <b>Tiêu chí:</b> ①đụng TIỀN/dữ liệu/bảo mật (trừ tiền sai, mất đơn) → BẮT BUỘC hoãn ②có chữa cháy tạm (workaround)? ③% khách bị ảnh hưởng ④thiệt hại hoãn vs mất uy tín.</p>
+        <span class="kq">Sửa → test lại → UAT lại → sign-off mới → go-live.</span>
+      </div>
+    </div>
+
+    <!-- ===== VÙNG THAM CHIẾU: từ điển + cặp nhầm + bài mẫu ===== -->
+    <div class="zone z-ref">
+      <span class="ztag">Tra cứu</span>
+      <div class="it">
+        <h4>📖 TỪ ĐIỂN MINI</h4>
+        <ul>
+          <li><b>PM</b> = người quản lý dự án (trưởng nhóm)</li>
+          <li><b>Scope</b> = phạm vi: làm gì / KHÔNG làm gì</li>
+          <li><b>Stakeholder</b> = các bên liên quan (sếp, khách, nhóm)</li>
+          <li><b>Baseline</b> = kế hoạch GỐC đã chốt, sườn để so sánh</li>
+          <li><b>Go-live</b> = đưa web ra chạy thật cho khách</li>
+          <li><b>MVP</b> = bản tối thiểu chạy được, đủ bán hàng</li>
+          <li><b>Sandbox</b> = môi trường thử, tiền giả</li>
+          <li><b>HTTPS</b> = khóa an toàn web, mã hóa dữ liệu khách</li>
+          <li><b>Demo</b> = trình diễn thử phần đã làm cho khách</li>
+          <li><b>Gantt</b> = sơ đồ thanh ngang theo thời gian</li>
+          <li><b>BAC</b> = tổng ngân sách được duyệt cho cả dự án</li>
+          <li><b>QLDA</b> = quản lý dự án</li>
+          <li><b>Workaround</b> = cách chữa cháy tạm khi có lỗi</li>
+          <li><b>Chargeback</b> = khách báo ngân hàng đòi lại tiền</li>
+        </ul>
+      </div>
+      <div class="it">
+        <h4>⚠️ CẶP HAY NHẦM</h4>
+        <ul>
+          <li><b>Product</b> (có gì) ≠ <b>Project</b> (làm gì) scope</li>
+          <li><b>QA</b> quy trình–phòng ≠ <b>QC</b> sản phẩm–bắt</li>
+          <li><b>CPI</b> = tiền (Cost) ≠ <b>SPI</b> = lịch (Schedule)</li>
+          <li><b>PV</b> phải xong ≠ <b>EV</b> đã xong ≠ <b>AC</b> đã tiêu</li>
+          <li><b>Fast-track</b> song song, free, rủi ro làm lại ≠ <b>Crash</b> thêm người, tốn tiền</li>
+          <li><b>Product backlog</b> PO, đổi luôn ≠ <b>Sprint backlog</b> Dev, giữ mục tiêu</li>
+          <li><b>Hygiene</b> hết bất mãn ≠ <b>Motivator</b> tạo hài lòng</li>
+          <li><b>A</b> chịu trách nhiệm (1 người) ≠ <b>R</b> người làm (nhiều được)</li>
+        </ul>
+      </div>
+      <div class="it">
+        <h4>✍️ BÀI MẪU 5 BƯỚC (bắt chước format)</h4>
+        <p><b>Đề: "WBS là gì? Sao chống scope creep?" (C3)</b></p>
+        <p><b>①Định nghĩa:</b> WBS là sơ đồ phân rã toàn bộ công việc dự án thành các việc nhỏ dạng cây, theo quy tắc 100%.</p>
+        <p><b>②Công dụng:</b> làm cơ sở giao việc, ước lượng thời gian–chi phí, và chốt ranh giới phạm vi.</p>
+        <p><b>③Công cụ:</b> lập theo deliverable, cấp 1–2–3; việc ngoài WBS = ngoài phạm vi.</p>
+        <p><b>④Ví dụ:</b> web bán hàng: 1.Checkout, 2.Payment, 3.Quản lý đơn, 4.QLDA (như C4).</p>
+        <p><b>⑤Kết luận:</b> nhờ ranh giới rõ, mọi yêu cầu phát sinh phải qua Change Request → chặn scope creep.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
