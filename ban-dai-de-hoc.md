@@ -80,7 +80,22 @@
 ---
 
 ## PHẦN 3 — COST & EVM (TIỀN) — Câu 9–11
-> Đây là phần khó nhất — đọc chậm, có 1 ví dụ số xuyên suốt cả 3 câu.
+> Đây là phần khó nhất — đọc chuyện sơn phòng trước, hiểu xong mới đọc tiếp.
+
+**CHUYỆN SƠN PHÒNG (đọc 2 phút, hiểu cả EVM):**
+Bạn thuê thợ sơn 10 phòng, công 1 triệu/phòng (tổng = **BAC = 10tr**), hẹn mỗi ngày xong 1 phòng. Hết ngày 5 bạn đi kiểm tra:
+- **PV = HẸN**: theo lời hẹn, lẽ ra xong 5 phòng = trị giá **5tr**
+- **EV = LÀM**: thật sự mới xong 4 phòng = trị giá **4tr** — đếm số phòng XONG nhân giá ĐÃ HẸN (1tr/phòng). Thợ tốn bao nhiêu sơn, bao nhiêu giờ — KỆ THỢ, mình chỉ đếm phòng xong.
+- **AC = TRẢ**: bạn đã đưa thợ **6tr** (thợ ứng tiền mua sơn xịn hơn, làm chậm hơn)
+
+Giờ tự trả lời được 2 câu:
+- Trả 6tr mà mới được 4tr việc → **CPI = LÀM/TRẢ = 4/6 ≈ 0,67** → mỗi đồng trả ra chỉ thu 0,67 đồng việc → **LỖ**
+- Hẹn 5 phòng mới xong 4 → **SPI = LÀM/HẸN = 4/5 = 0,8** → chạy 80% tốc độ → **CHẬM**
+- Cứ đà này thì sơn hết 10 phòng tốn: **EAC = BAC/CPI = 10/0,67 = 15tr** thay vì 10tr như hẹn
+
+Vì sao EV tính theo giá HẸN chứ không phải tiền thợ tốn? Vì mình đo "được bao nhiêu VIỆC", không đo "thợ khổ bao nhiêu". Phòng xong = 1tr giá trị, dù thợ tốn 2tr hay 0,5tr để sơn nó.
+
+Áp vào dự án web: thay "phòng" = "tính năng" (giỏ hàng = 20tr, thanh toán = 30tr...), cách tính y hệt. Dưới đây là ví dụ theo kiểu đề thi:
 
 **Tình huống dùng chung:** dự án 12 tuần, tổng ngân sách BAC = 100 triệu. Đến hết tuần 6, kế hoạch ghi: "phải xong lượng việc trị giá 45 triệu". Thực tế: mới xong lượng việc trị giá 40 triệu, và đã tiêu 50 triệu.
 

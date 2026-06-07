@@ -4,55 +4,54 @@
 <meta charset="UTF-8">
 <title>EC208 — A4 Cheat Sheet Template</title>
 <style>
-  @page { size: A4; margin: 7mm; }
+  @page { size: A4; margin: 6mm; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 7.8pt; line-height: 1.32; color: #111;
+    font-size: 8.6pt; line-height: 1.22; color: #111;
   }
-  .page { width: 196mm; height: 282mm; overflow: hidden; page-break-after: always; }
+  .page { width: 198mm; height: 285mm; overflow: hidden; page-break-after: always; }
   .page:last-child { page-break-after: avoid; }
 
   .pagehead {
     display: flex; justify-content: space-between; align-items: center;
-    border: 1.2pt solid #000; padding: 1mm 2mm; margin-bottom: 1.5mm;
-    font-weight: 700; font-size: 8pt; background: #eef2f7;
+    border: 1pt solid #000; padding: 0.5mm 1.5mm; margin-bottom: 0.8mm;
+    font-weight: 700; font-size: 7.8pt; background: #eef2f7;
   }
-  .pagehead .toc { font-weight: 400; font-size: 6.5pt; }
+  .pagehead .toc { font-weight: 400; font-size: 6.2pt; }
 
-  .cols { column-count: 3; column-gap: 2.5mm; column-fill: auto; height: 268mm; }
+  .cols { column-count: 3; column-gap: 2mm; column-rule: 0.5pt solid #999; column-fill: auto; height: 275mm; }
 
+  /* mục liền mạch kiểu kẻ tay: phân cách bằng gạch ngang, không khung, không đệm */
   .box {
-    border: 0.7pt solid #555; border-radius: 1mm;
-    padding: 1mm 1.4mm; margin-bottom: 1.6mm;
+    border-top: 0.8pt solid #333;
+    padding: 0.4mm 0 0.7mm;
     break-inside: avoid;
+    overflow: hidden; /* clear float của tiêu đề */
   }
+  /* tiêu đề nằm CÙNG DÒNG với nội dung: chip nhỏ float trái */
   .box h3 {
-    font-size: 7.5pt; color: #1a4fa0; border-bottom: 0.6pt solid #1a4fa0;
-    margin-bottom: 0.6mm; padding-bottom: 0.3mm;
+    float: left; display: inline;
+    font-size: 7.6pt; color: #fff; background: #1a4fa0;
+    padding: 0.1mm 1mm; margin: 0.1mm 1.2mm 0.1mm 0;
+    border-radius: 0.6mm;
   }
-  .box h3 .en { color: #777; font-weight: 400; font-size: 6pt; }
-
   .fx {
-    border: 1pt solid #c0392b; background: #fdf3f2; color: #c0392b;
-    font-weight: 700; padding: 0.5mm 1mm; margin: 0.5mm 0;
-    display: inline-block; border-radius: 0.8mm;
+    border: 0.8pt solid #c0392b; background: #fdf3f2; color: #c0392b;
+    font-weight: 700; padding: 0 0.7mm; margin: 0.15mm 0;
+    display: inline-block; border-radius: 0.6mm;
   }
-  .memo { border: 1.3pt solid #c0392b; background: #fdf3f2; }
-  .memo h3 { color: #c0392b; border-color: #c0392b; }
+  .memo { background: #fdf3f2; border-top: 1.2pt solid #c0392b; }
+  .memo h3 { background: #c0392b; }
 
   b.k { color: #1a4fa0; }
   .vd { color: #2d6a31; }
   .kq { background: #fff8d6; }
   ul { list-style: none; }
-  li { margin-bottom: 0.4mm; }
+  li { margin-bottom: 0.1mm; }
   li::before { content: "• "; }
-  p { margin-bottom: 0.4mm; }
-  .tag {
-    display: inline-block; border: 0.8pt solid #000; border-radius: 50%;
-    width: 4mm; height: 4mm; line-height: 4mm; text-align: center;
-    font-weight: 700; font-size: 6.5pt; margin-right: 0.8mm;
-  }
+  p { margin-bottom: 0.15mm; }
+  .tag { font-weight: 700; margin-right: 0.5mm; }
 </style>
 </head>
 <body>
@@ -70,13 +69,14 @@
       <p><span class="fx">TE=(O+4M+P)/6</span> <span class="fx">σ=(P−O)/6</span></p>
       <p><span class="fx">CPI=EV/AC</span> <span class="fx">SPI=EV/PV</span> <span class="fx">EAC=BAC/CPI</span></p>
       <p><span class="fx">CV=EV−AC</span> <span class="fx">SV=EV−PV</span> (&lt;1 / âm = XẤU)</p>
+      <p><b>BAC</b> = tổng ngân sách cả dự án | <b>EAC</b> = dự báo tổng chi cuối dự án</p>
       <p><b>CR 5 bước:</b> Ghi→Phân tích→Quyết→Cập nhật→Báo</p>
       <p><b>5 bước mọi câu:</b> ①là gì ②dùng làm gì ③công thức ④ví dụ shop ⑤kết luận</p>
       <p><b>Ví dụ cả bài:</b> web bán hàng 12 tuần: Giỏ hàng + Thanh toán + Quản lý đơn</p>
     </div>
 
     <div class="box">
-      <h3><span class="tag">1</span>Product vs Project scope</h3>
+      <h3><span class="tag">1</span>Product vs Project scope (sản phẩm CÓ GÌ vs phải LÀM GÌ)</h3>
       <p><b class="k">Product scope</b> = sản phẩm CÓ GÌ (web có giỏ hàng, thanh toán MoMo). <b class="k">Project scope</b> = VIỆC phải làm để ra nó (thiết kế, code, test, đào tạo).</p>
       <p class="vd">Nhà có mấy phòng vs các việc xây nhà.</p>
       <p class="kq">Chốt cả hai từ đầu.</p>
@@ -105,7 +105,7 @@
     </div>
 
     <div class="box">
-      <h3><span class="tag">5</span>Activity list — FS/SS/FF</h3>
+      <h3><span class="tag">5</span>Activity list (DS việc) — FS/SS/FF (quan hệ trước–sau)</h3>
       <p><b class="k">Activity list</b> = danh sách việc cụ thể từ WBS. Quan hệ A→B (F=xong, S=bắt đầu):</p>
       <ul>
         <li><b>FS</b>: A xong → B bắt đầu <span class="vd">(code xong mới test — phổ biến nhất)</span></li>
@@ -125,28 +125,33 @@
     </div>
 
     <div class="box">
-      <h3><span class="tag">7</span>Critical path — Float</h3>
-      <p><b class="k">Đường găng</b> = chuỗi việc đầu→cuối DÀI NHẤT, quyết định ngày xong; trễ 1 ngày → dự án trễ 1 ngày.</p>
-      <p><b class="k">Float</b> = số ngày được trễ mà không trễ dự án; task găng <b>Float=0</b>.</p>
+      <h3><span class="tag">7</span>Critical path (đường găng) — Float/Slack (ngày được trễ)</h3>
+      <p><b class="k">Critical path = đường găng</b> = chuỗi việc đầu→cuối DÀI NHẤT, quyết định ngày xong; trễ 1 ngày → dự án trễ 1 ngày.</p>
+      <p><b class="k">Float = Slack</b> (2 tên, 1 nghĩa) = số ngày 1 việc được trễ mà không làm trễ dự án; việc găng <b>Float=0</b>.</p>
       <p class="vd">VD: Thiết kế→Code giỏ→Code thanh toán→Test→Go-live là găng; code thanh toán trễ 2 ngày → go-live trễ 2 ngày. "Viết tài liệu" float 3 ngày = trễ không sao.</p>
       <p class="kq">PM canh task găng sát nhất.</p>
     </div>
 
     <div class="box">
-      <h3><span class="tag">8</span>Fast-tracking vs Crashing</h3>
+      <h3><span class="tag">8</span>Fast-tracking (làm song song) vs Crashing (thêm người)</h3>
       <p><b class="k">Fast-track</b> = làm 2 việc SONG SONG (chưa thiết kế xong đã code) → rủi ro LÀM LẠI, không tốn tiền.</p>
       <p><b class="k">Crash</b> = THÊM người/giờ → nhanh nhưng TỐN TIỀN, thêm người lắm hiệu quả giảm.</p>
       <p class="kq">Fast-track trước, crash sau, chỉ áp lên task GĂNG.</p>
     </div>
 
     <div class="box">
-      <h3><span class="tag">9-11</span>EVM — 1 ví dụ chung</h3>
-      <p><b>Tình huống:</b> BAC=100tr. Hết tuần 6: kế hoạch xong 45tr (<b class="k">PV</b>), thật xong 40tr (<b class="k">EV</b> — việc xong quy ra tiền theo giá kế hoạch, "giỏ hàng=20tr" xong thì +20tr), đã tiêu 50tr (<b class="k">AC</b>).</p>
-      <p><b>C9.</b> EVM = đo sức khỏe dự án bằng 3 số tiền: phải làm bao nhiêu? làm được bao nhiêu? tiêu bao nhiêu?</p>
-      <p><b>C10.</b> <span class="fx">CPI=EV/AC</span>=40/50=<b>0,8</b>: bỏ 1đ thu 0,8đ → tiêu lố (C=Cost). <span class="fx">SPI=EV/PV</span>=40/45≈<b>0,89</b>: chạy 89% tốc độ → chậm (S=Schedule, P=Plan). =1 chuẩn, &lt;1 xấu, &gt;1 tốt.</p>
-      <p><b>2 hành động PM:</b> ①tìm nguyên nhân + fast-track/cắt việc phụ ②tính lại EAC + báo sếp.</p>
-      <p><b>C11.</b> EAC = dự báo cuối dự án tiêu tổng bao nhiêu. <span class="fx">EAC=BAC/CPI</span> khi tin mức tiêu hiện tại TIẾP DIỄN. =100/0,8=<b>125tr</b> → lố 25tr.</p>
-      <p class="kq">Cảnh báo sớm thay vì cuối kỳ vỡ lở.</p>
+      <h3><span class="tag">9-11</span>EVM — chuyện SƠN PHÒNG (HẸN–LÀM–TRẢ)</h3>
+      <p><b>Chuyện:</b> thuê thợ sơn 10 phòng, công 1tr/phòng (<b>BAC=10tr</b>), hẹn 1 phòng/ngày. Hết ngày 5 kiểm tra:</p>
+      <ul>
+        <li><b class="k">PV = HẸN</b>: lẽ ra xong 5 phòng = <b>5tr</b></li>
+        <li><b class="k">EV = LÀM</b>: thật sự xong 4 phòng = <b>4tr</b> (đếm phòng XONG × giá ĐÃ HẸN — thợ tốn bao nhiêu kệ thợ)</li>
+        <li><b class="k">AC = TRẢ</b>: đã đưa thợ <b>6tr</b></li>
+      </ul>
+      <p><b>C9.</b> EVM = so 3 số HẸN–LÀM–TRẢ để biết dự án khỏe hay ốm.</p>
+      <p><b>C10.</b> <span class="fx">CPI=EV/AC</span> = LÀM/TRẢ = 4/6 ≈ <b>0,67</b>: trả 1đ chỉ được 0,67đ việc → LỖ (C=Cost=tiền). <span class="fx">SPI=EV/PV</span> = LÀM/HẸN = 4/5 = <b>0,8</b>: chạy 80% tốc độ đã hẹn → CHẬM (S=Schedule=lịch). =1 đúng chuẩn, &lt;1 xấu, &gt;1 tốt.</p>
+      <p><b>2 hành động PM:</b> ①tìm nguyên nhân + tăng tốc (fast-track)/cắt việc phụ ②tính lại EAC + báo sếp.</p>
+      <p><b>C11.</b> <span class="fx">EAC=BAC/CPI</span> = 10/0,67 = <b>15tr</b>: cứ lỗ đà này, cuối cùng tốn 15tr thay vì 10tr. Dùng khi tin đà tiêu TIẾP DIỄN.</p>
+      <p class="kq">Áp vào web: thay "phòng" = "tính năng" (giỏ hàng 20tr, thanh toán 30tr...), tính y hệt.</p>
     </div>
 
     <div class="box">
@@ -163,7 +168,7 @@
     </div>
 
     <div class="box">
-      <h3><span class="tag">14</span>UAT — Sign-off</h3>
+      <h3><span class="tag">14</span>UAT (khách dùng thử) — Sign-off (ký chấp nhận)</h3>
       <p><b class="k">UAT</b> = khách TỰ TAY dùng thử theo tình huống thật trước go-live.</p>
       <p><b class="k">Sign-off</b> = khách KÝ văn bản chấp nhận → mới được go-live, là bằng chứng khi tranh cãi.</p>
     </div>
@@ -175,7 +180,7 @@
     </div>
 
     <div class="box">
-      <h3><span class="tag">16</span>Risk register — Trigger</h3>
+      <h3><span class="tag">16</span>Risk register (sổ rủi ro) — Trigger (dấu hiệu báo sớm)</h3>
       <p><b>Cột:</b> Rủi ro | P (xác suất) | I (thiệt hại) | Điểm=P×I | Trigger | Owner | Ứng phó | Dự phòng.</p>
       <p><b>4 ứng phó:</b> Né / Giảm / Chuyển (bảo hiểm, thuê ngoài) / Chấp nhận + dự phòng.</p>
       <p><b class="k">Trigger</b> = dấu hiệu ĐO ĐƯỢC báo rủi ro sắp xảy → hành động SỚM.</p>
@@ -218,7 +223,7 @@
 
     <div class="box">
       <h3><span class="tag">20</span>RACI + bảng mẫu</h3>
-      <p><b>R</b>=LÀM | <b>A</b>=CHỊU TRÁCH NHIỆM cuối (CHỈ 1 A/việc) | <b>C</b>=hỏi ý | <b>I</b>=báo tin.</p>
+      <p><b>R</b>=LÀM | <b>A</b>=CHỊU TRÁCH NHIỆM cuối (CHỈ 1 A/việc) | <b>C</b>=hỏi ý | <b>I</b>=báo tin. ("A,R" = 1 người vừa chịu trách nhiệm vừa tự làm.)</p>
       <p><b>Thứ tự cột: PM / Dev / Designer / Tester / Sponsor</b></p>
       <ul>
         <li>Kế hoạch: A,R / I / I / I / C</li>
@@ -235,18 +240,18 @@
       <p>Scrum = làm theo vòng ngắn (<b>sprint</b> 1-4 tuần), mỗi vòng ra 1 phần dùng được.</p>
       <p><b>Roles:</b> PO (chủ sản phẩm, quyết ưu tiên) / Scrum Master (gỡ vướng, giữ luật) / Dev.</p>
       <p><b>Events:</b> Planning → Daily 15' → Review (demo khách) → Retro (rút kinh nghiệm). <span class="vd">(Scrum Guide 2020: +Sprint = event thứ 5, khung bao)</span></p>
-      <p><b>Artifacts:</b> Product backlog / Sprint backlog / Increment.</p>
+      <p><b>Artifacts:</b> Product backlog / Sprint backlog / Increment (= phần sản phẩm CHẠY ĐƯỢC sau mỗi sprint).</p>
     </div>
 
     <div class="box">
-      <h3><span class="tag">22</span>Product vs Sprint backlog</h3>
+      <h3><span class="tag">22</span>Product vs Sprint backlog (kho việc TỔNG vs việc 1 VÒNG)</h3>
       <p><b class="k">Product backlog</b> = TẤT CẢ mong muốn, PO quản, đổi liên tục.</p>
       <p><b class="k">Sprint backlog</b> = phần chọn cho 1 sprint, Dev quản, giữ mục tiêu sprint.</p>
       <p class="vd">Thực đơn vs món gọi bữa nay.</p>
     </div>
 
     <div class="box">
-      <h3><span class="tag">23</span>Kanban — WIP limit</h3>
+      <h3><span class="tag">23</span>Kanban — WIP limit (giới hạn việc đang làm)</h3>
       <p>Kanban = bảng Cần làm–Đang làm–Xong. <b class="k">WIP limit</b> = giới hạn cột "Đang làm" (vd ≤3) → xong cũ mới nhận mới, lộ chỗ nghẽn, chảy đều.</p>
       <p class="kq">Hợp vận hành/bug/content sau go-live.</p>
     </div>
@@ -326,15 +331,11 @@
         <li><b>HTTPS</b> = khóa an toàn web, mã hóa dữ liệu khách</li>
         <li><b>Demo</b> = trình diễn thử phần đã làm cho khách</li>
         <li><b>Gantt</b> = sơ đồ thanh ngang theo thời gian</li>
+        <li><b>BAC</b> = tổng ngân sách được duyệt cho cả dự án</li>
+        <li><b>QLDA</b> = quản lý dự án</li>
+        <li><b>Workaround</b> = cách chữa cháy tạm khi có lỗi</li>
+        <li><b>Chargeback</b> = khách báo ngân hàng đòi lại tiền</li>
       </ul>
-    </div>
-
-    <div class="box">
-      <h3>📌 GHI CHÚ VIẾT TAY</h3>
-      <p>• Xanh = thuật ngữ/đề mục, Đỏ = công thức (đóng khung), Đen = nội dung, Highlight = câu kết luận.</p>
-      <p>• Số câu viết TO khoanh tròn ở lề trái để tra nhanh.</p>
-      <p>• Câu nào cũng trả lời đủ 5 bước → ăn điểm cấu trúc.</p>
-      <p>• Câu tính toán: viết công thức trước, thay số sau — có điểm từng bước.</p>
     </div>
 
     <div class="box">
